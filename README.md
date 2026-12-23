@@ -7,12 +7,14 @@ jogo final comercial.
 
 ## Download
 
-**Em preparação:** o pacote jogável desta prévia está passando pela validação de distribuição. Enquanto isso, explore a [documentação da arquitetura](ARCHITECTURE.md). Nenhum executável foi publicado ainda.
+**[Baixar C.A.R. + laboratório Red Skull Engine 0.9 para Windows x64 (158,57 MiB)](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/download/v0.9-preview-2026-12-23/CAR-Preview-2026-12-23-Windows-x64.zip)**
 
-## Como jogar (quando a edição estiver disponível)
+[Release e SHA-256](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/tag/v0.9-preview-2026-12-23). Esta é uma prévia técnica congelada de 23/12/2026. O ZIP já inclui o jogo e o laboratório separados, documentação e créditos.
+
+## Como jogar
 
 1. Baixe o arquivo ZIP para Windows x64 na seção **Releases**.
-2. Extraia o ZIP inteiro para uma pasta local. Não execute os arquivos dentro do ZIP.
+2. Extraia o ZIP inteiro para uma pasta local de caminho curto, por exemplo `C:\Games\CAR`. Não execute os arquivos dentro do ZIP.
 3. Abra **JOGAR-CAR.cmd**.
 4. Para experimentar a base da engine, abra **TESTAR-RED-SKULL-3D-V09.cmd**
    separadamente, depois de fechar o jogo.

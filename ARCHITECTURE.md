@@ -1,4 +1,4 @@
-# Red Skull Engine — arquitetura da prévia 0.9
+# Red Skull Engine — arquitetura da prévia 0.12
 
 ## Objetivo
 
@@ -44,11 +44,11 @@ flowchart TD
 | Renderização | OpenGL, visibilidade, materiais e apresentação | Jogo e laboratórios |
 | Inputs/câmera | Mapeamento de ações, câmera livre e orbital | Parcial |
 | Física | Encapsulamento Jolt, colisões e corpos | Jogo e laboratório |
-| Animação | Locomoção, camadas e estados | Recursos do jogo; módulo genérico incompleto |
+| Animação | Locomoção, poses e estados | Labs 0.11 e 0.12; integração ao jogo pendente |
 | Áudio | Efeitos, música e reprodução | Recursos do jogo; módulo genérico incompleto |
 | Mundo | Chunks, streaming, descarte de objetos fora da visão | Recursos do jogo; integração incremental |
 | IA de NPCs | Movimento, comportamento e navegação | Parcial; módulo genérico em desenvolvimento |
-| UI/persistência | HUD, menus, opções e saves | Parcial |
+| UI/persistência | HUD, menus, opções e saves | Menu TAB V53; saves gerais pendentes |
 | Ferramentas/QA | Testes, configuração e descoberta de capacidades por agentes | Base interna demonstrada |
 
 ## Fluxo de uma cena
@@ -61,21 +61,24 @@ flowchart TD
 5. O gerenciador de recursos controla o ciclo de vida e permite descarregar
    objetos sem manter suas reservas indefinidamente.
 
-A integração completa entre catálogo de modelos reais, cenas e física é uma
-próxima etapa. Hoje os testes de cena e o laboratório de recursos ainda são
-aplicações separadas. O jogo possui sistemas específicos já funcionando.
+A etapa 0.10 validou cenas declarativas com modelos reais, compartilhamento de
+recursos e visibilidade. A etapa 0.11 demonstrou animação esquelética e
+transições. Esses sistemas foram testados em laboratórios separados; não
+representam uma reescrita concluída do jogo.
 
-## O que o laboratório 0.9 demonstra
+## O que o laboratório 0.12 demonstra
 
-O showroom apresenta quatro instâncias referenciando dois modelos, com
-compartilhamento dos recursos dos modelos repetidos. O painel diferencia
-alocação de instâncias, payload de malhas CPU, buffers temporários e estimativas
-de geometria/texturas GPU. A tecla U descarrega as instâncias e libera a memória
-contabilizada; L recarrega, B exercita limites e recusa controlada.
+A entrada define a direção desejada no referencial da câmera. A cápsula Jolt resolve
+o deslocamento possível, e o controlador seleciona a animação de caminhada,
+corrida, repouso, pulo ou aterrissagem a partir do movimento real e contato com
+o chão. O sistema interpola poses em tick fixo. O desenho do personagem
+não determina a colisão. O laboratório mantém buffers de pose pré-alocados.
 
-As medidas são bytes monitorados pelo laboratório, não uso total de RAM/VRAM
-nem promessa de performance. A biblioteca gráfica pode alocar recursos
-temporários antes da decisão de admissão de um modelo residente.
+As etapas anteriores mantêm a base de memória por categoria, cache de modelos,
+scene data e visibilidade. Somente o laboratório 0.12 está incluído neste pacote.
+O jogo V53 usa o controlador anterior e recebe menu TAB, preferências de áudio
+locais e tela cheia; a integração do novo controlador permanece futura.
+Não há garantia de FPS nem suporte nativo Linux nesta edição.
 
 ## Desenvolvimento assistido por IA
 
@@ -85,7 +88,7 @@ pesquisa, arte, engenharia, desempenho, integração e QA independente. O agente
 sugere ou implementa mudanças em escopos delimitados; testes constituem o gate
 de integração. A IA não precisa estar rodando para abrir ou jogar o C.A.R.
 Nem os modelos de IA, nem suas credenciais, nem os perfis internos, nem o
-código-fonte da engine fazem parte desta distribuição.
+código-fonte da engine fazem parte desta distribuição. O protocolo interno de QA do jogo está desativado na edição pública; o laboratório 0.12 é fornecido somente como demonstração independente.
 
 ## Bibliotecas e projeto
 

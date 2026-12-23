@@ -5,23 +5,21 @@ Uma cidade costeira explorável com visual retrô inspirado na era PS2, direçã
 e câmera em terceira pessoa. Esta edição é um recorte de desenvolvimento, não o
 jogo final comercial.
 
-## Download
+## Download V53 / Engine 0.12
 
-**[Baixar C.A.R. + laboratório Red Skull Engine 0.9 para Windows x64 (158,57 MiB)](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/download/v0.9-preview-2026-12-23/CAR-Preview-2026-12-23-Windows-x64.zip)**
-
-[Release e SHA-256](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/tag/v0.9-preview-2026-12-23). Esta é uma prévia técnica congelada de 23/12/2026. O ZIP já inclui o jogo e o laboratório separados, documentação e créditos.
+**[Baixar a prévia gratuita para Windows x64](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/download/v0.12-preview-2026-12-23/CAR-Preview-V53-Engine-0.12-Windows-x64.zip)** | [Notas da versão](https://github.com/PsychoButterflyX/CAR-Red-Skull-Preview/releases/tag/v0.12-preview-2026-12-23)
 
 ## Como jogar
 
 1. Baixe o arquivo ZIP para Windows x64 na seção **Releases**.
-2. Extraia o ZIP inteiro para uma pasta local de caminho curto, por exemplo `C:\Games\CAR`. Não execute os arquivos dentro do ZIP.
+2. Extraia o ZIP inteiro para uma pasta local. Não execute os arquivos dentro do ZIP.
 3. Abra **JOGAR-CAR.cmd**.
-4. Para experimentar a base da engine, abra **TESTAR-RED-SKULL-3D-V09.cmd**
+4. Para experimentar a base da engine, abra **TESTAR-RED-SKULL-3D-V12.cmd**
    separadamente, depois de fechar o jogo.
 
 Requer Windows x64 com driver gráfico compatível com OpenGL 3.3. O jogo é
 compilado; não é necessário instalar Godot, Blender, Python ou compiladores.
-Desempenho depende da máquina e do driver. Esta prévia não possui assinatura
+O executável de distribuição utiliza o mesmo código-base V53, com física Jolt e câmera nativa; o protocolo de testes automatizados foi desativado nesta compilação pública. Desempenho depende da máquina e do driver. Esta prévia não possui assinatura
 digital comercial; o Windows pode mostrar um aviso de aplicativo desconhecido.
 Confira a origem e a soma SHA-256 publicada antes de executar.
 
@@ -37,7 +35,12 @@ Confira a origem e a soma SHA-256 publicada antes de executar.
 | Faróis | F |
 | Modo visual retrô | F9 |
 | Alternar estações de rádio / ligar e desligar | Setas esquerda/direita/baixo |
-| Sair | Esc |
+| Menu de pausa (ambiente, mapa, áudio, tutorial) | TAB |
+| Mapa | M |
+| Alternar tela cheia / janela | F11 |
+| Foco da câmera | Botão direito do mouse |
+| Voltar/fechar menu ou liberar cursor | Esc |
+| Sair do jogo | TAB > Sair do jogo > Confirmar |
 
 O mundo aberto, a direção, a movimentação, a câmera, trânsito e pedestres,
 iluminação e apresentação retrô são os focos da demonstração. Conteúdo, sistemas
@@ -46,10 +49,16 @@ produto comercial completo ou como garantia de qualidade/desempenho final.
 
 ## Red Skull Engine
 
-O laboratório 0.9 é um aplicativo independente: demonstra geometria, texturas,
-compartilhamento de recursos e telemetria de memória. Use U para descarregar os
-modelos, L para recarregar, B para testar o orçamento, WASD/mouse direito para
-orbitar, roda do mouse para zoom, R para restaurar a câmera, Esc para sair.
+O laboratório 0.12 é independente e demonstra oito direções de caminhada e
+corrida, câmera livre/foco, pulo, aterrissagem, colisão por cápsula Jolt e
+transições de animação. Use WASD, Shift, Espaço, botão direito do mouse,
+setas para girar a câmera, P para pausar, R para reiniciar e Esc para sair.
+O controlador 0.12 ainda não está integrado ao jogo V53.
+
+O jogo agora abre em tela cheia e inclui quatro páginas no menu TAB: Ambiente,
+Mapa, Áudio (seis canais e preferências locais) e Tutorial. Reiniciar e sair exigem
+confirmação. Missões e equipamentos da versão Godot ainda não estão portados.
+Os previews Ambiente/Interface demonstram apenas áudio do menu.
 
 **[Entenda a arquitetura →](ARCHITECTURE.md)**
 
